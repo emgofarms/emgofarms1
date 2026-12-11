@@ -86,9 +86,9 @@ const whyUsItems = [
 ]
 
 const stats = [
-  { target: 100000, label: "Target Oil Palm Trees",    suffix: "+" },
-  { target: 10,     label: "Hectares Developed",       suffix: "+" },
-  { target: 3,     label: "Integrated Agro Segments", suffix: "+" },
+  { target: 1000000, label: "Target Oil Palm Trees",    suffix: "+" },
+  { target: 50,     label: "Hectares Developed",       suffix: "+" },
+  { target: 5,     label: "Integrated Agro Segments", suffix: "+" },
   { target: 100,   label: "Sustainability Commitment",suffix: "%" },
 ]
 
