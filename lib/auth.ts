@@ -60,6 +60,10 @@ export async function signIn(email: string, password: string): Promise<AuthResul
     }
   }
 
+  if (!data.user) {
+    return { success: false, error: "Authentication failed. No user returned." }
+  }
+
   return {
     success: true,
     user: {
