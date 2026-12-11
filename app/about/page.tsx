@@ -185,6 +185,88 @@ export default function AboutPage() {
       </section>
 
 
+      {/* ── REVENUE STREAMS & MASTER PLAN ───────────────────────
+          Mobile:  1-column cards
+          Tablet+: 2-column → 4-column grid
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-14 sm:py-18 lg:py-28 bg-[#f0f4ee]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-10 sm:mb-14"
+          >
+            <span className="inline-block bg-orange-100 text-orange-700 text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-3 sm:mb-4">
+              5–10 Year Master Plan
+            </span>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-green-800">Revenue Streams &amp; Diversification</h2>
+          </motion.div>
+
+          {/* 4 Revenue stream cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-8 sm:mb-10">
+            {[
+              {
+                icon: "🌱",
+                bg:   "bg-orange-500",
+                title: "Palm oil and kernel",
+                desc:  "Crude palm oil and palm kernel from the 7,000 ha plantation.",
+              },
+              {
+                icon: "🌊",
+                bg:   "bg-green-800",
+                title: "Refined products",
+                desc:  "Refined oil from the modern refinery for food and industrial buyers.",
+              },
+              {
+                icon: "📦",
+                bg:   "bg-orange-500",
+                title: "Planting material",
+                desc:  "Seedlings from the 500,000-capacity nursery for outgrowers and partners.",
+              },
+              {
+                icon: "🌐",
+                bg:   "bg-green-800",
+                title: "Exports and imports",
+                desc:  "Trade within the oil palm value chain, regionally and globally.",
+              },
+            ].map((stream, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="bg-white rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 p-6 sm:p-7"
+              >
+                <div className={`w-12 h-12 rounded-2xl ${stream.bg} flex items-center justify-center text-xl mb-4 shadow-md`}>
+                  {stream.icon}
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-green-800 mb-2 leading-snug">{stream.title}</h3>
+                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">{stream.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* 2030–2035 Timeline banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="bg-green-800 rounded-2xl px-7 sm:px-10 py-6 sm:py-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 shadow-xl"
+          >
+            <span className="text-white font-extrabold text-xl sm:text-2xl lg:text-3xl flex-shrink-0 tracking-tight">2030 – 2035</span>
+            <p className="text-green-200 text-sm sm:text-base leading-relaxed">
+              Diversify into production within the oil palm value chain, building to full supply chain capacity from nursery to market.
+            </p>
+          </motion.div>
+
+        </div>
+      </section>
+
       {/* ── CORE VALUES ──────────────────────────────────────────
           Mobile:  2-column grid
           Tablet+: 3-column grid

@@ -25,7 +25,32 @@ export interface AuthResult {
 
 // ── Sign In ───────────────────────────────────────────────────
 export async function signIn(email: string, password: string): Promise<AuthResult> {
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key  = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!url || !key || url === "https://placeholder.supabase.co") {
+    return {
+      success: false,
+      error: "Server configuration error: Supabase credentials are missing. Restart the dev server after adding .env.local.",
+    }
+  }
+
+  let data: Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>["data"]
+  let error: Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>["error"]
+
+  try {
+    ;({ data, error } = await supabase.auth.signInWithPassword({ email, password }))
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    const isNetwork = msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("network")
+    return {
+      success: false,
+      error: isNetwork
+        ? "Cannot reach the database. Your Supabase project may be paused — log in at supabase.com and resume it, then try again."
+        : `Unexpected error: ${msg}`,
+    }
+  }
+
   if (error) {
     return {
       success: false,
@@ -34,6 +59,7 @@ export async function signIn(email: string, password: string): Promise<AuthResul
         : error.message,
     }
   }
+
   return {
     success: true,
     user: {

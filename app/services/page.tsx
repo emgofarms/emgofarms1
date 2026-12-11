@@ -127,6 +127,89 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* ── NURSERY-TO-MARKET CHAIN ───────────────────────────── */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#f0f4ee]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="text-center mb-10 sm:mb-14">
+            <span className="inline-block bg-orange-100 text-orange-700 text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-3 sm:mb-4">5–10 Year Master Plan</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-green-800 leading-tight">An Integrated Nursery-to-Market Chain</h2>
+          </motion.div>
+
+          {/* Chain steps */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0 mb-12 sm:mb-16">
+            {[
+              { icon: "🌱", label: "Nursery",    desc: "A 500,000-seedling nursery supplies the estate's planting material.", bg: "bg-orange-500" },
+              { icon: "🗺️",  label: "Plantation", desc: "7,000 ha planted with about 1,000,000 oil palms.",                  bg: "bg-green-800" },
+              { icon: "🏭",  label: "Processing", desc: "Mill capacity of 50–100 tonnes per day.",                            bg: "bg-orange-500" },
+              { icon: "🌊",  label: "Refining",   desc: "A modern oil palm refinery, planned for 2028.",                      bg: "bg-green-800" },
+              { icon: "🌐",  label: "Market",     desc: "Domestic supply and exports across the full chain.",                 bg: "bg-orange-500" },
+            ].map((step, idx) => (
+              <div key={idx} className="flex flex-row sm:flex-col items-center w-full sm:w-auto sm:flex-1">
+
+                {/* Vertical connector (mobile) */}
+                {idx > 0 && (
+                  <div className="flex sm:hidden flex-col items-center mr-3">
+                    <div className="w-0.5 h-6 bg-orange-300" />
+                    <svg className="w-4 h-4 text-orange-400 rotate-90" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                  </div>
+                )}
+
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.12 }}
+                  className="flex-1 sm:flex-none w-full sm:w-auto"
+                >
+                  <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 sm:mx-1.5 sm:text-center">
+                    <div className={`w-12 h-12 rounded-2xl ${step.bg} flex items-center justify-center text-xl mb-3 shadow-md sm:mx-auto`}>{step.icon}</div>
+                    <h3 className="text-base font-bold text-green-800 mb-1">{step.label}</h3>
+                    <p className="text-gray-500 text-xs leading-relaxed italic">{step.desc}</p>
+                  </div>
+                </motion.div>
+
+                {/* Horizontal arrow (desktop) */}
+                {idx < 4 && (
+                  <svg className="hidden sm:block w-6 h-6 text-orange-400 flex-shrink-0 mx-0.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Photo + Why integration matters */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+
+            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="relative rounded-3xl overflow-hidden shadow-xl min-h-[240px] sm:min-h-[300px]">
+              <Image src="/image/oil-palm.webp" alt="EMGO Oil Palm Nursery" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-green-900/60 to-transparent" />
+              <div className="absolute bottom-4 left-4">
+                <span className="bg-white/90 backdrop-blur-sm text-green-800 text-xs font-bold px-3 py-1.5 rounded-full shadow">EMGO Farms Nursery</span>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="bg-white rounded-3xl shadow-md border border-gray-100 p-7 sm:p-9 flex flex-col justify-center">
+              <h3 className="text-xl sm:text-2xl font-bold text-green-800 mb-5">Why integration matters</h3>
+              <ul className="space-y-4">
+                {[
+                  "Quality control from seedling to refined oil",
+                  "Margin captured at every stage of the chain",
+                  "Traceable, export-ready products for regional and global buyers",
+                ].map((point, i) => (
+                  <li key={i} className="flex items-start gap-3 text-gray-700 text-sm sm:text-base leading-relaxed">
+                    <span className="mt-1 w-2.5 h-2.5 rounded-full bg-orange-500 flex-shrink-0" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVICES ACCORDION ────────────────────────────────── */}
       <section className="pb-14 sm:pb-18 lg:pb-20">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
